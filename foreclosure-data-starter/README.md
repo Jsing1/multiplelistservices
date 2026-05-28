@@ -48,6 +48,19 @@ Foreclosure / Auction Opportunity
 4. Review the generated clean JSON before any future import step.
 5. Only after human review, connect a separate future importer to staging infrastructure. This starter intentionally does not include database connectivity.
 
+
+## Clark County, Nevada template
+
+Use `templates/clark-county-nv-template.csv` as an offline CSV starting point for synthetic Clark County, Nevada foreclosure review candidates. The template already uses the normalized `schema.json` field names and includes three sample rows for `Trustee Sale`, `Foreclosure`, and `Auction` categories.
+
+To try it locally from this folder:
+
+```bash
+python3 ingest_foreclosures.py templates/clark-county-nv-template.csv clean_clark_county_nv_foreclosures.json
+```
+
+Replace the synthetic sample rows only with manually reviewed public-record details from approved sources. Do not add owner names, private data, scraped website content, credentials, or database connection details to this CSV.
+
 ## Required fields
 
 The script requires these fields before a row can be exported:
